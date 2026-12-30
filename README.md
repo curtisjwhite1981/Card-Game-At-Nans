@@ -21,13 +21,16 @@ Open `http://localhost:5173`. The build produces `dist/`, which can be served by
 - Auction 120s Rev 03 rule snapshot, searchable through section navigation, with section navigation.
 - Working manual score pad with names, configurable provisional endgame settings, bid validation, negative scores, 30 for 60, winner detection, undo, local persistence, and JSON export.
 - Pure Auction 120s deck, rank, legal-card, winner, and scoring helpers with automated tests.
-- Local house-rule notes for the other five games.
+- Latest bundled draft references for Bitch, Crazy 8s, Crazy 8 Countdowns, Scat and 45s.
+- Separate saved score pads for each game, editable player names, undo, JSON export and local house-rule notes.
+- Countdown levels from 8 to 0; Scat loss marks and the first-to-five free life. Scat penalties are recorded one mark at a time; simultaneous losses and double losses crossing five need table adjudication.
+- Bitch net points to 2,000, Crazy 8s penalty scoring with draft winner detection, and partnership totals for 45s. Unconfirmed finish rules remain manual.
 
 ## Build status
 
 This is a **foundation, not the completed six-game playable app**. Digital dealing, bidding, draw, card-play turns, bots and multiplayer are not implemented. The table card fan is explicitly an illustration. The AI Studio build prompt is in `docs/AI-Studio-Build-Prompt.md`.
 
-Only Auction 120s has source rules. The Bitch, Crazy 8s, Crazy 8 Countdowns, Scat and 45s folders were empty when inspected on 29 December 2026 (Newfoundland time). Their house rules must be collected before claiming a correct implementation. Do not infer Bitch's rules from its name.
+All six games now have bundled references. The five additional documents were read from Drive on 30 December 2026. Confirmed rules and proposed defaults remain labelled in the bundled text. These are manual table companions; automated dealing and digital turns still require a later build. Player counts in a score pad are seats for recording, not a claim that every deck supports every count. Do not infer Bitch's rules from its name.
 
 The 40-card draw-shortage procedure is unresolved: 20 dealt + 4 kitty leaves 16 replacements. Do not allow a digital deal to silently recycle removed cards or invent a draw policy. Future gameplay must make the stock-shortage choice explicit in setup.
 
@@ -47,8 +50,9 @@ This public repository contains the app foundation and bundled game rules. Priva
 
 ## Validation performed
 
-The Node rules tests and static build passed. JavaScript syntax, shipped asset references, PNG icon dimensions, rule snapshot and game catalog were checked. A real-browser test was attempted but could not run: this environment has no usable Chromium binary and the official browser download returned HTTP 403. Touch interaction, layout, service-worker installation and offline reload therefore still require real-browser verification. Do not treat this starter as a production release.
+All 18 Node tests and the static build pass, including countdown completion, Scat free-life allocation and undo, signed Bitch scores, Crazy 8s draft ties and 45s manual finishing. A rendering smoke check covers the five added rule and score-pad pages. Browser testing remains blocked: the installed Chromium launcher points to a missing executable. Touch interaction, layout, service-worker installation and offline reload still require real-browser verification.
 
 ## Build reference
 
 See `docs/AI-Studio-Build-Prompt.md` for the next development stages and `docs/Auction-120s-Rules-Rev03.txt` for the bundled rule snapshot. The original editable documents remain in the owner’s private Drive.
+
