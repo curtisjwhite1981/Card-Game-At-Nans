@@ -1,5 +1,5 @@
-const CACHE = 'nans-table-v1';
-const FILES = ['./', './index.html', './src/app.js', './src/styles.css', './src/catalog.js', './src/auction.js', './public/rules.json', './public/kitchen.webp', './public/icon.svg', './public/icon-192.png', './public/icon-512.png', './public/manifest.webmanifest'];
+const CACHE = 'nans-table-v2';
+const FILES = ['./', './index.html', './src/app.js', './src/styles.css', './src/catalog.js', './src/auction.js', './src/game-pages.js', './src/scorebooks.js', './public/game-rules.json', './public/rules.json', './public/kitchen.webp', './public/icon.svg', './public/icon-192.png', './public/icon-512.png', './public/manifest.webmanifest'];
 self.addEventListener('install', event => event.waitUntil(caches.open(CACHE).then(cache => cache.addAll(FILES))));
 self.addEventListener('activate', event => event.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith('nans-table-') && k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener('fetch', event => {
@@ -9,3 +9,4 @@ self.addEventListener('fetch', event => {
     return response;
   }).catch(() => caches.match(event.request).then(hit => hit || (event.request.mode === 'navigate' ? caches.match('./index.html') : Response.error()))));
 });
+
